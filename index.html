@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vaishnavi V | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    color:white;
+    scroll-behavior:smooth;
+    background:linear-gradient(-45deg,#0f2027,#203a43,#2c5364,#1c92d2);
+    background-size:400% 400%;
+    animation:gradientFlow 12s ease infinite;
+}
+
+/* Animated Background */
+@keyframes gradientFlow{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* PARTICLE EFFECT */
+.particles{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    background-image:radial-gradient(#00c6ff33 1px, transparent 1px);
+    background-size:40px 40px;
+    animation:moveParticles 20s linear infinite;
+}
+
+@keyframes moveParticles{
+    from{background-position:0 0;}
+    to{background-position:100px 100px;}
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 10%;
+    position:fixed;
+    width:100%;
+    top:0;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(8px);
+}
+
+.logo{
+    font-weight:bold;
+    font-size:20px;
+}
+
+.nav-links{
+    list-style:none;
+    display:flex;
+}
+
+.nav-links li{
+    margin-left:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    position:relative;
+}
+
+.nav-links a::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:2px;
+    background:#00c6ff;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+.nav-links a:hover::after{
+    width:100%;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero-content{
+    max-width:700px;
+}
+
+.name{
+    font-size:60px;
+    font-weight:700;
+    background:linear-gradient(to right,#00c6ff,#ffffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.name:hover{
+    text-shadow:0 0 15px #00c6ff;
+    transition:0.3s ease;
+}
+
+.underline{
+    width:120px;
+    height:3px;
+    margin:15px auto;
+    background:#00c6ff;
+    animation:expandLine 2s ease forwards;
+}
+
+@keyframes expandLine{
+    from{width:0;}
+    to{width:120px;}
+}
+
+.hero h2{
+    font-size:22px;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    line-height:1.7;
+    opacity:0.9;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 28px;
+    border-radius:30px;
+    background:#00c6ff;
+    color:black;
+    text-decoration:none;
+    font-weight:500;
+    position:relative;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:white;
+    transform:scale(1.05);
+}
+
+.btn::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,0.5);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    transition:0.6s;
+}
+
+.btn:hover::after{
+    width:300px;
+    height:300px;
+}
+
+/* SECTIONS */
+section{
+    padding:100px 10%;
+    text-align:center;
+    opacity:0;
+    transform:translateY(40px);
+    animation:fadeUp 1s ease forwards;
+}
+
+section:nth-child(even){
+    animation-delay:0.4s;
+}
+
+@keyframes fadeUp{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+section h2{
+    margin-bottom:30px;
+}
+
+/* CARDS */
+.card-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.1);
+    padding:20px;
+    border-radius:15px;
+    backdrop-filter:blur(8px);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 20px #00c6ff88;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles"></div>
+
+<nav>
+    <div class="logo">Vaishnavi V</div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header class="hero">
+    <div class="hero-content">
+        <h1 class="name">Vaishnavi V</h1>
+        <div class="underline"></div>
+        <h2>Software Developer</h2>
+        <p>
+            Computer Science student passionate about building scalable,
+            efficient and impactful software solutions using Java, Python and SQL.
+        </p>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+</header>
+
+<section id="about">
+    <h2>About Me</h2>
+    <div class="card">
+        Pre-final year CSE student with strong foundation in Java (OOP),
+        Python, SQL and Data Structures. Quick learner with strong
+        analytical and problem-solving skills.
+    </div>
+</section>
+
+<section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="card-container">
+        <div class="card">Java</div>
+        <div class="card">Python</div>
+        <div class="card">SQL</div>
+        <div class="card">HTML</div>
+        <div class="card">C</div>
+        <div class="card">Data Structures</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="card">
+        <h3>Offline Pencil Sketch & Edge Detection Tool</h3>
+        <p>
+            Developed an offline image processing tool using Python,
+            OpenCV, NumPy and Matplotlib to convert images into artistic
+            sketch format and detect edges.
+        </p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        <p><strong>Email:</strong> vaishnavivaithiyanathan2006@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8270454238</p>
+    </div>
+</section>
+
+<footer>
+    © 2026 Vaishnavi V | Portfolio
+</footer>
+
+</body>
+</html>
